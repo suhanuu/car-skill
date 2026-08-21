@@ -1,0 +1,92 @@
+[
+  {
+    "brand": "比亚迪",
+    "model": "宋PLUS DM-i",
+    "year": 2025,
+    "segment": "紧凑型",
+    "body_type": "SUV",
+    "price": {
+      "guide_min": 15.98,
+      "guide_max": 22.48,
+      "unit": "万元"
+    },
+    "dimensions": {
+      "length": 4775,
+      "width": 1890,
+      "height": 1670,
+      "wheelbase": 2765,
+      "unit": "mm"
+    },
+    "powertrain": {
+      "engine": "1.5L + 电机",
+      "max_power_ps": "110(发动机)+218(电机)",
+      "max_torque_nm": "135(发动机)+325(电机)",
+      "transmission": "E-CVT",
+      "drive": "前置前驱"
+    },
+    "battery": {
+      "type": "磷酸铁锂（刀片电池）",
+      "capacity_kwh": "18.3/26.6",
+      "pure_ev_range_km": "110/150"
+    },
+    "fuel": {
+      "type": "插电混动",
+      "consumption_l100km": 4.4,
+      "fuel_tank_l": 60,
+      "fuel_label": "92号",
+      "total_range_km": 1200
+    },
+    "trunk_volume_l": 574,
+    "seats": 5,
+    "safety_highlights": ["主动刹车", "车道保持", "6气囊", "360全景"],
+    "pros": ["可油可电无焦虑", "纯电续航够通勤", "空间大", "配置丰富"],
+    "cons": ["亏电油耗偏高", "发动机介入时噪音明显", "品牌溢价一般"],
+    "data_source": "比亚迪官方",
+    "updated_at": "2025-01-15"
+  },
+  {
+    "brand": "理想",
+    "model": "L6",
+    "year": 2025,
+    "segment": "中型",
+    "body_type": "SUV",
+    "price": {
+      "guide_min": 24.98,
+      "guide_max": 27.98,
+      "unit": "万元"
+    },
+    "dimensions": {
+      "length": 4925,
+      "width": 1960,
+      "height": 1735,
+      "wheelbase": 2920,
+      "unit": "mm"
+    },
+    "powertrain": {
+      "engine": "1.5T增程器 + 双电机",
+      "max_power_ps": "154(增程器)+449(双电机)",
+      "max_torque_nm": "200(增程器)+620(双电机)",
+      "transmission": "单速",
+      "drive": "四驱"
+    },
+    "battery": {
+      "type": "三元锂",
+      "capacity_kwh": 36.4,
+      "pure_ev_range_km": 212
+    },
+    "fuel": {
+      "type": "增程式",
+      "consumption_l100km": 5.9,
+      "fuel_tank_l": 56,
+      "fuel_label": "95号",
+      "total_range_km": 1390
+    },
+    "trunk_volume_l": 601,
+    "seats": 5,
+    "safety_highlights": ["主动刹车", "车道保持", "9气囊", "360全景", "哨兵模式"],
+    "pros": ["空间超大", "增程无焦虑", "智能化好", "冰箱彩电大沙发"],
+    "cons": ["增程器噪音", "车身大停车不便", "品牌历史短"],
+    "data_source": "理想汽车官方",
+    "updated_at": "2025-01-15"
+  }
+]

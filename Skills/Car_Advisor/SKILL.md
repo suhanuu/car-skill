@@ -86,10 +86,33 @@ Car_Advisor/
 │   ├── Maintenance.md      ← 维保课堂：保养周期、项目说明、避坑指南
 │   ├── CarKnowledge.md     ← 用车知识：驾驶技巧、保险理赔、政策法规
 │   └── MarketTrends.md     ← 市场动态：行情趋势、保值率、新车资讯
+├── knowledge/              ← 知识库数据（结构化 JSON 数据文件）
+│   ├── README.md           ← 知识库使用指南（如何添加新知识）
+│   ├── vehicles/           ← 车型参数数据
+│   │   ├── sedans/         ← 轿车（compact.json, midsize.json ...）
+│   │   ├── suvs/           ← SUV（compact.json, midsize.json ...）
+│   │   ├── mpvs/           ← MPV（home.json ...）
+│   │   └── new_energy/     ← 新能源（compact_ev.json, phev.json ...）
+│   ├── maintenance/        ← 维保数据（service_schedule.json）
+│   ├── faq/                ← 高频问答（general.json）
+│   └── market/             ← 市场数据（resale_value.json）
 └── schemas/
     ├── Schemas.md          ← 数据模型文档
     └── schema.sql          ← SQL 建表语句
 ```
+
+## 知识库使用
+
+回答涉及具体车型参数、保养周期、保值率等问题时，**优先查阅 `knowledge/` 目录下的数据文件**，确保回答有据可依。
+
+- **车型参数**：查阅 `knowledge/vehicles/` 下对应分类的 JSON 文件
+- **保养周期**：查阅 `knowledge/maintenance/service_schedule.json`
+- **高频问答**：查阅 `knowledge/faq/general.json`
+- **保值率**：查阅 `knowledge/market/resale_value.json`
+
+如果知识库中没有相关数据，使用兜底话术："目前暂未掌握该具体数据"。
+
+添加新知识请参考 `knowledge/README.md` 中的格式说明。
 
 ## 执行工作流
 

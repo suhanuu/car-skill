@@ -1,0 +1,119 @@
+[
+  {
+    "brand": "本田",
+    "model": "CR-V",
+    "year": 2025,
+    "segment": "紧凑型",
+    "body_type": "SUV",
+    "price": {
+      "guide_min": 18.59,
+      "guide_max": 26.39,
+      "unit": "万元"
+    },
+    "dimensions": {
+      "length": 4703,
+      "width": 1866,
+      "height": 1680,
+      "wheelbase": 2701,
+      "unit": "mm"
+    },
+    "powertrain": {
+      "engine": "1.5T / 2.0L混动",
+      "max_power_ps": "193/146+184",
+      "max_torque_nm": "243/183+315",
+      "transmission": "CVT / E-CVT",
+      "drive": "前置前驱/四驱"
+    },
+    "fuel": {
+      "type": "汽油/油电混动",
+      "consumption_l100km": "6.8-5.2",
+      "fuel_tank_l": 57,
+      "fuel_label": "92号"
+    },
+    "trunk_volume_l": 589,
+    "seats": 5,
+    "safety_highlights": ["Honda SENSING 360", "主动刹车", "盲区监测", "6气囊"],
+    "pros": ["空间大且灵活", "混动油耗低", "保值率高", "可靠性好"],
+    "cons": ["隔音一般", "车机系统不够智能", "混动版价格偏高"],
+    "data_source": "东风本田官方",
+    "updated_at": "2025-01-15"
+  },
+  {
+    "brand": "丰田",
+    "model": "RAV4 荣放",
+    "year": 2025,
+    "segment": "紧凑型",
+    "body_type": "SUV",
+    "price": {
+      "guide_min": 17.68,
+      "guide_max": 26.38,
+      "unit": "万元"
+    },
+    "dimensions": {
+      "length": 4600,
+      "width": 1855,
+      "height": 1680,
+      "wheelbase": 2690,
+      "unit": "mm"
+    },
+    "powertrain": {
+      "engine": "2.0L / 2.5L混动",
+      "max_power_ps": "171/178+120",
+      "max_torque_nm": "206/221+208",
+      "transmission": "CVT / E-CVT",
+      "drive": "前置前驱/四驱"
+    },
+    "fuel": {
+      "type": "汽油/油电混动",
+      "consumption_l100km": "6.4-4.7",
+      "fuel_tank_l": 55,
+      "fuel_label": "92号"
+    },
+    "trunk_volume_l": 580,
+    "seats": 5,
+    "safety_highlights": ["TSS 3.0", "全速域ACC", "车道循迹", "8气囊"],
+    "pros": ["TNGA底盘扎实", "混动省油", "安全配置高", "通过性好"],
+    "cons": ["动力偏弱", "内饰质感一般", "车机反应慢"],
+    "data_source": "一汽丰田官方",
+    "updated_at": "2025-01-15"
+  },
+  {
+    "brand": "大众",
+    "model": "途岳",
+    "year": 2025,
+    "segment": "紧凑型",
+    "body_type": "SUV",
+    "price": {
+      "guide_min": 15.86,
+      "guide_max": 21.66,
+      "unit": "万元"
+    },
+    "dimensions": {
+      "length": 4458,
+      "width": 1841,
+      "height": 1632,
+      "wheelbase": 2680,
+      "unit": "mm"
+    },
+    "powertrain": {
+      "engine": "1.5T / 2.0T",
+      "max_power_ps": "160/186",
+      "max_torque_nm": "250/320",
+      "transmission": "7DCT",
+      "drive": "前置前驱/四驱"
+    },
+    "fuel": {
+      "type": "汽油",
+      "consumption_l100km": 6.5,
+      "fuel_tank_l": 51,
+      "fuel_label": "95号"
+    },
+    "trunk_volume_l": 455,
+    "seats": 5,
+    "safety_highlights": ["ESP", "主动刹车", "疲劳提醒", "6气囊"],
+    "pros": ["底盘质感好", "行驶稳重", "品牌认可度高"],
+    "cons": ["后排空间一般", "需加95号油", "双离合低速顿挫"],
+    "data_source": "上汽大众官方",
+    "updated_at": "2025-01-15"
+  }
+]

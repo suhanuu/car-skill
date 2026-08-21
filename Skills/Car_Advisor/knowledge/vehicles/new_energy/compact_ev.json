@@ -1,0 +1,86 @@
+[
+  {
+    "brand": "比亚迪",
+    "model": "秦PLUS EV",
+    "year": 2025,
+    "segment": "紧凑型",
+    "body_type": "轿车",
+    "price": {
+      "guide_min": 12.98,
+      "guide_max": 17.48,
+      "unit": "万元"
+    },
+    "dimensions": {
+      "length": 4765,
+      "width": 1837,
+      "height": 1515,
+      "wheelbase": 2718,
+      "unit": "mm"
+    },
+    "powertrain": {
+      "motor_type": "永磁同步电机",
+      "max_power_kw": "150/165",
+      "max_torque_nm": 310,
+      "drive": "前置前驱"
+    },
+    "battery": {
+      "type": "磷酸铁锂（刀片电池）",
+      "capacity_kwh": "59.47/72.5",
+      "cltc_range_km": "510/620"
+    },
+    "charging": {
+      "fast_charge_min": 30,
+      "fast_charge_pct": "30%-80%",
+      "slow_charge_hours": 9.5
+    },
+    "trunk_volume_l": 450,
+    "seats": 5,
+    "safety_highlights": ["主动刹车", "车道保持", "6气囊", "360全景"],
+    "pros": ["刀片电池安全", "续航扎实", "配置丰富", "用车成本极低"],
+    "cons": ["品牌溢价不如合资", "高速电耗偏高", "冬季续航缩水"],
+    "data_source": "比亚迪官方",
+    "updated_at": "2025-01-15"
+  },
+  {
+    "brand": "特斯拉",
+    "model": "Model 3 焕新版",
+    "year": 2025,
+    "segment": "中型",
+    "body_type": "轿车",
+    "price": {
+      "guide_min": 23.19,
+      "guide_max": 33.19,
+      "unit": "万元"
+    },
+    "dimensions": {
+      "length": 4720,
+      "width": 1848,
+      "height": 1442,
+      "wheelbase": 2875,
+      "unit": "mm"
+    },
+    "powertrain": {
+      "motor_type": "永磁同步/感应异步",
+      "max_power_kw": "194/346(双电机)",
+      "max_torque_nm": "340/659(双电机)",
+      "drive": "后驱/四驱"
+    },
+    "battery": {
+      "type": "磷酸铁锂/三元锂",
+      "capacity_kwh": "60/78.4",
+      "cltc_range_km": "606/713"
+    },
+    "charging": {
+      "fast_charge_min": 25,
+      "fast_charge_pct": "10%-80%",
+      "slow_charge_hours": 10
+    },
+    "trunk_volume_l": 561,
+    "seats": 5,
+    "safety_highlights": ["Autopilot", "主动刹车", "8气囊", "超充网络"],
+    "pros": ["智能化程度高", "操控出色", "超充网络完善", "保值率好"],
+    "cons": ["悬挂偏硬", "无仪表盘", "售后网点少"],
+    "data_source": "特斯拉中国官网",
+    "updated_at": "2025-01-15"
+  }
+]

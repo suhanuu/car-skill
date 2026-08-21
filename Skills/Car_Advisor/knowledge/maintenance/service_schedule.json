@@ -1,0 +1,153 @@
+{
+  "title": "常规保养周期速查表",
+  "note": "以下为通用参考值，具体以车辆保养手册为准。不同品牌、车型可能有差异。",
+  "updated_at": "2025-01-15",
+  "items": [
+    {
+      "name": "机油 + 机滤",
+      "interval_km": 5000,
+      "interval_months": 6,
+      "interval_note": "全合成机油可延长至10000km/12个月",
+      "importance": 5,
+      "cost_range": { "min": 300, "max": 800, "unit": "元" },
+      "diy": false,
+      "tip": "4S店建议5000km更换，全合成机油实际可10000km更换"
+    },
+    {
+      "name": "空气滤芯",
+      "interval_km": 20000,
+      "interval_months": 12,
+      "interval_note": "恶劣环境建议缩短至10000km",
+      "importance": 4,
+      "cost_range": { "min": 50, "max": 150, "unit": "元" },
+      "diy": true,
+      "tip": "可以自己购买更换，难度低，省钱"
+    },
+    {
+      "name": "空调滤芯",
+      "interval_km": 20000,
+      "interval_months": 12,
+      "interval_note": "雾霾严重地区建议每10000km更换",
+      "importance": 4,
+      "cost_range": { "min": 50, "max": 200, "unit": "元" },
+      "diy": true,
+      "tip": "有异味或风量减小时提前更换"
+    },
+    {
+      "name": "汽油滤芯",
+      "interval_km": 40000,
+      "interval_months": 24,
+      "interval_note": "外置式可延长至60000km",
+      "importance": 3,
+      "cost_range": { "min": 100, "max": 300, "unit": "元" },
+      "diy": false,
+      "tip": "内置式更换较复杂，建议到修理厂处理"
+    },
+    {
+      "name": "刹车油",
+      "interval_km": 40000,
+      "interval_months": 24,
+      "interval_note": "含水量超过3%必须更换",
+      "importance": 5,
+      "cost_range": { "min": 200, "max": 400, "unit": "元" },
+      "diy": false,
+      "tip": "关乎安全，不要省这个钱。可以用检测笔测含水量"
+    },
+    {
+      "name": "变速箱油",
+      "interval_km": 60000,
+      "interval_months": 48,
+      "interval_note": "AT变速箱6-8万km，CVT/双离合建议6万km",
+      "importance": 4,
+      "cost_range": { "min": 400, "max": 1200, "unit": "元" },
+      "diy": false,
+      "tip": "部分车型标称'终身免维护'，但建议8万km左右检查"
+    },
+    {
+      "name": "防冻液",
+      "interval_km": 40000,
+      "interval_months": 24,
+      "interval_note": "长效防冻液可延长至60000km",
+      "importance": 4,
+      "cost_range": { "min": 150, "max": 400, "unit": "元" },
+      "diy": false,
+      "tip": "不同颜色/型号不能混用，冬季前检查冰点"
+    },
+    {
+      "name": "火花塞",
+      "interval_km": 60000,
+      "interval_months": 48,
+      "interval_note": "铱金/铂金火花塞可延长至10万km",
+      "importance": 4,
+      "cost_range": { "min": 200, "max": 800, "unit": "元" },
+      "diy": false,
+      "tip": "出现怠速抖动、加速无力时提前检查"
+    },
+    {
+      "name": "刹车片",
+      "interval_km": 50000,
+      "interval_months": null,
+      "interval_note": "取决于驾驶习惯，前刹车片磨损更快",
+      "importance": 5,
+      "cost_range": { "min": 300, "max": 800, "unit": "元/对" },
+      "diy": false,
+      "tip": "厚度低于3mm必须更换。听到金属摩擦声立即检查"
+    },
+    {
+      "name": "轮胎",
+      "interval_km": 60000,
+      "interval_months": 60,
+      "interval_note": "花纹深度低于1.6mm必须更换，5年即使未磨损也建议更换",
+      "importance": 5,
+      "cost_range": { "min": 400, "max": 1500, "unit": "元/条" },
+      "diy": false,
+      "tip": "注意检查生产日期，超过1年的库存胎不要安装"
+    },
+    {
+      "name": "蓄电池",
+      "interval_km": null,
+      "interval_months": 36,
+      "interval_note": "一般3-5年，带启停功能的电池更贵",
+      "importance": 3,
+      "cost_range": { "min": 300, "max": 800, "unit": "元" },
+      "diy": false,
+      "tip": "启动困难、大灯变暗时提前检查电压"
+    },
+    {
+      "name": "正时链条/皮带",
+      "interval_km": 100000,
+      "interval_months": null,
+      "interval_note": "正时链条一般免维护，正时皮带8-10万km需更换",
+      "importance": 5,
+      "cost_range": { "min": 800, "max": 3000, "unit": "元" },
+      "diy": false,
+      "tip": "正时皮带断裂会顶气门，维修代价极大，务必按时更换"
+    }
+  ],
+  "new_energy_extra": [
+    {
+      "name": "电池健康检测",
+      "interval_km": 20000,
+      "interval_months": 12,
+      "importance": 5,
+      "cost_range": { "min": 0, "max": 0, "unit": "元（4S店免费检测）" },
+      "tip": "关注SOH（电池健康度），低于80%可考虑质保索赔"
+    },
+    {
+      "name": "电机冷却液",
+      "interval_km": 40000,
+      "interval_months": 24,
+      "importance": 4,
+      "cost_range": { "min": 150, "max": 300, "unit": "元" },
+      "tip": "纯电车型也需要检查冷却液"
+    },
+    {
+      "name": "减速器油",
+      "interval_km": 40000,
+      "interval_months": 24,
+      "importance": 3,
+      "cost_range": { "min": 200, "max": 500, "unit": "元" },
+      "tip": "相当于燃油车的变速箱油"
+    }
+  ]
+}

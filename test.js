@@ -213,6 +213,61 @@ const market = fs.readFileSync(path.join(__dirname, 'Skills/Car_Advisor/modules/
 assert(market.includes('市场动态'), 'MarketTrends.md 标题正确');
 assert(market.includes('保值率'), 'MarketTrends.md 包含保值率内容');
 
+// 9. 知识库文件验证
+console.log('\n--- 9. 知识库文件验证 ---');
+
+const knowledgeFiles = [
+  'Skills/Car_Advisor/knowledge/README.md',
+  'Skills/Car_Advisor/knowledge/vehicles/sedans/compact.json',
+  'Skills/Car_Advisor/knowledge/vehicles/suvs/compact.json',
+  'Skills/Car_Advisor/knowledge/vehicles/new_energy/compact_ev.json',
+  'Skills/Car_Advisor/knowledge/vehicles/new_energy/phev.json',
+  'Skills/Car_Advisor/knowledge/vehicles/mpvs/home.json',
+  'Skills/Car_Advisor/knowledge/maintenance/service_schedule.json',
+  'Skills/Car_Advisor/knowledge/faq/general.json',
+  'Skills/Car_Advisor/knowledge/market/resale_value.json',
+];
+
+knowledgeFiles.forEach(file => {
+  const filePath = path.join(__dirname, file);
+  assert(fs.existsSync(filePath), `知识库文件存在: ${file}`);
+});
+
+const sedanData = JSON.parse(fs.readFileSync(path.join(__dirname, 'Skills/Car_Advisor/knowledge/vehicles/sedans/compact.json'), 'utf-8'));
+assert(Array.isArray(sedanData), '轿车数据为数组');
+assert(sedanData.length > 0, '轿车数据非空');
+assert(sedanData[0].brand !== undefined, '轿车数据包含 brand 字段');
+assert(sedanData[0].price !== undefined, '轿车数据包含 price 字段');
+
+const suvData = JSON.parse(fs.readFileSync(path.join(__dirname, 'Skills/Car_Advisor/knowledge/vehicles/suvs/compact.json'), 'utf-8'));
+assert(Array.isArray(suvData) && suvData.length > 0, 'SUV 数据非空');
+
+const evData = JSON.parse(fs.readFileSync(path.join(__dirname, 'Skills/Car_Advisor/knowledge/vehicles/new_energy/compact_ev.json'), 'utf-8'));
+assert(Array.isArray(evData) && evData.length > 0, '新能源车数据非空');
+assert(evData[0].battery !== undefined, '新能源车数据包含 battery 字段');
+
+const phevData = JSON.parse(fs.readFileSync(path.join(__dirname, 'Skills/Car_Advisor/knowledge/vehicles/new_energy/phev.json'), 'utf-8'));
+assert(Array.isArray(phevData) && phevData.length > 0, '插混/增程数据非空');
+
+const mpvData = JSON.parse(fs.readFileSync(path.join(__dirname, 'Skills/Car_Advisor/knowledge/vehicles/mpvs/home.json'), 'utf-8'));
+assert(Array.isArray(mpvData) && mpvData.length > 0, 'MPV 数据非空');
+
+const scheduleData = JSON.parse(fs.readFileSync(path.join(__dirname, 'Skills/Car_Advisor/knowledge/maintenance/service_schedule.json'), 'utf-8'));
+assert(Array.isArray(scheduleData.items), '保养周期包含 items 数组');
+assert(scheduleData.items.length > 0, '保养周期数据非空');
+
+const faqData = JSON.parse(fs.readFileSync(path.join(__dirname, 'Skills/Car_Advisor/knowledge/faq/general.json'), 'utf-8'));
+assert(Array.isArray(faqData.questions), 'FAQ 包含 questions 数组');
+assert(faqData.questions.length > 0, 'FAQ 数据非空');
+
+const resaleData = JSON.parse(fs.readFileSync(path.join(__dirname, 'Skills/Car_Advisor/knowledge/market/resale_value.json'), 'utf-8'));
+assert(Array.isArray(resaleData.vehicles), '保值率包含 vehicles 数组');
+assert(resaleData.vehicles.length > 0, '保值率数据非空');
+
+// SKILL.md 知识库引用验证
+assert(skillContent.includes('knowledge/'), 'SKILL.md 引用 knowledge 目录');
+assert(skillContent.includes('knowledge/README.md'), 'SKILL.md 引用知识库使用指南');
+
 // ==================== 清理 & 汇总 ====================
 
 cleanup();

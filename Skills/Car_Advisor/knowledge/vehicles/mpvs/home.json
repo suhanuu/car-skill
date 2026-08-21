@@ -1,0 +1,80 @@
+[
+  {
+    "brand": "本田",
+    "model": "奥德赛",
+    "year": 2025,
+    "segment": "中型",
+    "body_type": "MPV",
+    "price": {
+      "guide_min": 23.58,
+      "guide_max": 43.98,
+      "unit": "万元"
+    },
+    "dimensions": {
+      "length": 4847,
+      "width": 1820,
+      "height": 1702,
+      "wheelbase": 2900,
+      "unit": "mm"
+    },
+    "powertrain": {
+      "engine": "2.0L混动",
+      "max_power_ps": "146+184",
+      "max_torque_nm": "175+315",
+      "transmission": "E-CVT",
+      "drive": "前置前驱"
+    },
+    "fuel": {
+      "type": "油电混动",
+      "consumption_l100km": 5.88,
+      "fuel_tank_l": 50,
+      "fuel_label": "92号"
+    },
+    "trunk_volume_l": 436,
+    "seats": 7,
+    "safety_highlights": ["Honda SENSING", "主动刹车", "车道保持", "6气囊"],
+    "pros": ["第二排空间大", "地台低上下方便", "混动省油", "侧滑门实用"],
+    "cons": ["第三排空间一般", "隔音一般", "后备箱空间较小"],
+    "data_source": "广汽本田官方",
+    "updated_at": "2025-01-15"
+  },
+  {
+    "brand": "丰田",
+    "model": "赛那",
+    "year": 2025,
+    "segment": "中大型",
+    "body_type": "MPV",
+    "price": {
+      "guide_min": 29.98,
+      "guide_max": 41.98,
+      "unit": "万元"
+    },
+    "dimensions": {
+      "length": 5165,
+      "width": 1995,
+      "height": 1765,
+      "wheelbase": 3060,
+      "unit": "mm"
+    },
+    "powertrain": {
+      "engine": "2.5L混动",
+      "max_power_ps": "189+182",
+      "max_torque_nm": "236+270",
+      "transmission": "E-CVT",
+      "drive": "前置前驱/四驱"
+    },
+    "fuel": {
+      "type": "油电混动",
+      "consumption_l100km": 5.9,
+      "fuel_tank_l": 68,
+      "fuel_label": "92号"
+    },
+    "trunk_volume_l": 525,
+    "seats": 7,
+    "safety_highlights": ["TSS 3.0", "全速域ACC", "车道循迹", "8气囊"],
+    "pros": ["空间巨大", "混动省油", "第三排可收纳", "行驶品质好"],
+    "cons": ["价格偏高", "车身大停车不便", "内饰设计一般"],
+    "data_source": "广汽丰田官方",
+    "updated_at": "2025-01-15"
+  }
+]

@@ -1,0 +1,119 @@
+[
+  {
+    "brand": "本田",
+    "model": "思域",
+    "year": 2025,
+    "segment": "紧凑型",
+    "body_type": "轿车",
+    "price": {
+      "guide_min": 12.99,
+      "guide_max": 18.79,
+      "unit": "万元"
+    },
+    "dimensions": {
+      "length": 4674,
+      "width": 1802,
+      "height": 1415,
+      "wheelbase": 2735,
+      "unit": "mm"
+    },
+    "powertrain": {
+      "engine": "1.5T",
+      "max_power_ps": 182,
+      "max_torque_nm": 240,
+      "transmission": "CVT",
+      "drive": "前置前驱"
+    },
+    "fuel": {
+      "type": "汽油",
+      "consumption_l100km": 6.4,
+      "fuel_tank_l": 47,
+      "fuel_label": "92号"
+    },
+    "trunk_volume_l": 470,
+    "seats": 5,
+    "safety_highlights": ["Honda SENSING", "主动刹车", "车道保持", "6气囊"],
+    "pros": ["动力充沛", "操控好", "保值率高", "油耗低"],
+    "cons": ["隔音一般", "后排头部空间偏小", "内饰塑料感"],
+    "data_source": "东风本田官方",
+    "updated_at": "2025-01-15"
+  },
+  {
+    "brand": "丰田",
+    "model": "卡罗拉",
+    "year": 2025,
+    "segment": "紧凑型",
+    "body_type": "轿车",
+    "price": {
+      "guide_min": 11.68,
+      "guide_max": 15.58,
+      "unit": "万元"
+    },
+    "dimensions": {
+      "length": 4635,
+      "width": 1780,
+      "height": 1455,
+      "wheelbase": 2700,
+      "unit": "mm"
+    },
+    "powertrain": {
+      "engine": "1.2T / 1.5L / 1.8L双擎",
+      "max_power_ps": "116/121/98+72",
+      "max_torque_nm": "185/148/142+163",
+      "transmission": "CVT / E-CVT",
+      "drive": "前置前驱"
+    },
+    "fuel": {
+      "type": "汽油/油电混动",
+      "consumption_l100km": "5.5-4.0",
+      "fuel_tank_l": 50,
+      "fuel_label": "92号"
+    },
+    "trunk_volume_l": 470,
+    "seats": 5,
+    "safety_highlights": ["TSS智行安全", "全速域ACC", "车道循迹", "8气囊"],
+    "pros": ["可靠性极高", "双擎油耗极低", "安全配置全系标配", "保值率高"],
+    "cons": ["动力偏弱", "内饰设计保守", "车机系统一般"],
+    "data_source": "一汽丰田官方",
+    "updated_at": "2025-01-15"
+  },
+  {
+    "brand": "大众",
+    "model": "速腾",
+    "year": 2025,
+    "segment": "紧凑型",
+    "body_type": "轿车",
+    "price": {
+      "guide_min": 12.79,
+      "guide_max": 17.29,
+      "unit": "万元"
+    },
+    "dimensions": {
+      "length": 4791,
+      "width": 1801,
+      "height": 1465,
+      "wheelbase": 2731,
+      "unit": "mm"
+    },
+    "powertrain": {
+      "engine": "1.2T / 1.5T",
+      "max_power_ps": "116/160",
+      "max_torque_nm": "175/250",
+      "transmission": "5MT / 7DCT",
+      "drive": "前置前驱"
+    },
+    "fuel": {
+      "type": "汽油",
+      "consumption_l100km": 5.8,
+      "fuel_tank_l": 50,
+      "fuel_label": "95号"
+    },
+    "trunk_volume_l": 553,
+    "seats": 5,
+    "safety_highlights": ["ESP", "主动刹车", "疲劳提醒", "6气囊"],
+    "pros": ["后排空间大", "底盘质感好", "后备箱大", "行驶稳重"],
+    "cons": ["需加95号油", "双离合低速顿挫", "配置不如日系丰富"],
+    "data_source": "一汽大众官方",
+    "updated_at": "2025-01-15"
+  }
+]
