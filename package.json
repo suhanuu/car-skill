@@ -1,0 +1,13 @@
+{
+  "name": "car-skill",
+  "version": "1.0.0",
+  "description": "家用汽车全能顾问 Skill 集合",
+  "private": true,
+  "workspaces": [
+    "Skills/Car_Advisor"
+  ],
+  "scripts": {
+    "test": "node test.js"
+  },
+  "license": "MIT"
+}
