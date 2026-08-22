@@ -9,6 +9,10 @@ CREATE TABLE IF NOT EXISTS user_profile (
   preferred_type TEXT,
   usage_scenarios TEXT,
   notes TEXT,
+  -- 扩展字段（v1.1 新增）
+  current_mileage REAL,
+  city TEXT,
+  charging_condition TEXT,
   created_at TEXT DEFAULT (datetime('now', 'localtime')),
   updated_at TEXT DEFAULT (datetime('now', 'localtime'))
 );
@@ -22,6 +26,8 @@ CREATE TABLE IF NOT EXISTS conversations (
   recommendation TEXT,
   created_at TEXT DEFAULT (datetime('now', 'localtime'))
 );
+CREATE INDEX IF NOT EXISTS idx_conversations_created_at
+  ON conversations(created_at DESC);
 
 -- 收藏车型
 CREATE TABLE IF NOT EXISTS favorites (
@@ -45,3 +51,7 @@ CREATE TABLE IF NOT EXISTS maintenance_records (
   notes TEXT,
   created_at TEXT DEFAULT (datetime('now', 'localtime'))
 );
+CREATE INDEX IF NOT EXISTS idx_maintenance_car_model
+  ON maintenance_records(car_model);
+CREATE INDEX IF NOT EXISTS idx_maintenance_next_mileage
+  ON maintenance_records(next_due_mileage ASC);

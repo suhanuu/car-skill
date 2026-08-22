@@ -179,7 +179,7 @@ assert(upcoming[0].next_due_mileage === 10000, '到期保养项目正确');
 console.log('\n--- 7. SKILL.md 内容验证 ---');
 const skillContent = fs.readFileSync(path.join(__dirname, 'Skills/Car_Advisor/SKILL.md'), 'utf-8');
 assert(skillContent.includes('name: Car_Advisor'), 'SKILL.md 包含 name 字段');
-assert(skillContent.includes('version: 1.0.0'), 'SKILL.md 包含 version 字段');
+assert(/version: 1\./.test(skillContent), 'SKILL.md 包含 version 字段');
 assert(skillContent.includes('家用汽车全能顾问'), 'SKILL.md 包含角色设定');
 assert(skillContent.includes('绝对聚焦'), 'SKILL.md 包含边界限制');
 assert(skillContent.includes('严禁虚构'), 'SKILL.md 包含严禁虚构');
@@ -267,6 +267,52 @@ assert(resaleData.vehicles.length > 0, '保值率数据非空');
 // SKILL.md 知识库引用验证
 assert(skillContent.includes('knowledge/'), 'SKILL.md 引用 knowledge 目录');
 assert(skillContent.includes('knowledge/README.md'), 'SKILL.md 引用知识库使用指南');
+
+// 10. 新功能测试
+console.log('\n--- 10. 新功能验证 ---');
+
+// 10a. isProfileComplete（直接构造对象测试，不依赖数据库状态）
+assert(!db.isProfileComplete(null), 'null 画像应返回 false');
+assert(!db.isProfileComplete({}), '空对象画像应返回 false');
+assert(!db.isProfileComplete({ family_size: 4, budget_min: 15 }), '缺少部分核心字段应返回 false');
+
+const complete = db.updateProfile({
+  family_size: 4,
+  budget_min: 15,
+  budget_max: 25,
+  preferred_type: 'SUV',
+});
+assert(db.isProfileComplete(complete), '完整核心字段画像应返回 true');
+
+// 10b. healthCheck
+const hc = db.healthCheck();
+assert(hc.ok === true, 'healthCheck 应返回 ok=true');
+assert(Array.isArray(hc.tables), 'healthCheck 应返回 tables 数组');
+assert(hc.tables.some(t => t.table === 'user_profile'), 'tables 包含 user_profile');
+
+// 10c. exportData
+const exp = db.exportData();
+assert(exp !== null, 'exportData 应返回数据');
+assert(exp.profile !== undefined, '导出数据包含 profile');
+assert(exp.favorites !== undefined, '导出数据包含 favorites');
+assert(exp.maintenance !== undefined, '导出数据包含 maintenance');
+assert(exp.conversations !== undefined, '导出数据包含 conversations');
+assert(typeof exp.exported_at === 'string', '导出数据包含 exported_at 时间戳');
+
+// 10d. 扩展字段写入与读取
+const extended = db.updateProfile({
+  current_mileage: 12000,
+  city: '北京',
+  charging_condition: '有家充桩',
+});
+assert(extended.current_mileage === 12000, 'current_mileage 写入成功');
+assert(extended.city === '北京', 'city 写入成功');
+assert(extended.charging_condition === '有家充桩', 'charging_condition 写入成功');
+
+// 10e. .gitignore 检查
+const gitignore = fs.readFileSync(path.join(__dirname, '.gitignore'), 'utf-8');
+assert(gitignore.includes('test_*.db'), '.gitignore 包含 test_*.db 规则');
+assert(gitignore.includes('*_test.db'), '.gitignore 包含 *_test.db 规则');
 
 // ==================== 清理 & 汇总 ====================
 

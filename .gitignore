@@ -23,3 +23,8 @@ npm-debug.log*
 # Environment
 .env
 .env.local
+
+# Test artifacts
+test_*.db*
+*_test.db*
+*.db-journal

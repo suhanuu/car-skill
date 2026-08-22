@@ -1,7 +1,7 @@
 ---
 name: Car_Advisor
 description: 家用汽车全能顾问 — 精通各类家用乘用车的技术参数、市场趋势、购车指南、日常维保及用车生活知识
-version: 1.0.0
+version: 1.1.0
 entrypoint: SKILL.md
 ---
 
@@ -119,14 +119,23 @@ Car_Advisor/
 ### 第一步：启动 / 冷启动检测
 
 每次对话开始时：
-1. 检查数据库是否已初始化（调用 `db.getProfile()`）
-2. 如果用户画像不存在，进入**初始化流程**：
+1. 调用 `db.healthCheck()` 确认数据库正常（仅在首次或异常时打印日志）
+2. 检查用户画像是否存在且完整（调用 `db.getProfile()` + `db.isProfileComplete()`）
+3. 如果用户画像不存在或不完整，进入**初始化流程**：
    - 询问用户的家庭情况（家庭成员数、是否有小孩/老人）
    - 询问用车需求（日常通勤、接送孩子、长途自驾等）
-   - 询问预算范围
+   - 询问预算范围（落地价下限 / 上限）
    - 询问偏好类型（轿车 / SUV / MPV / 新能源）
+   - 询问所在城市（影响保值率和限行信息）
+   - 询问充电条件（有家充桩 / 无固定车位 / 不确定）
+   - 询问当前里程（如有已购车辆）
    - 将信息存入数据库（调用 `db.updateProfile()`）
-3. 如果用户画像已存在，直接进入服务状态
+4. 如果用户画像已存在且完整，直接进入服务状态
+5. 如果用户画像部分缺失，仅补充缺失字段，不重复询问已有信息
+
+**画像完整性判断（使用 `db.isProfileComplete()`）**：
+核心字段 `family_size`、`budget_min`、`budget_max`、`preferred_type` 均需有值。
+其他字段（`city`、`charging_condition`、`current_mileage`）为可选增强字段。
 
 ### 第二步：意图识别与路由
 
@@ -139,6 +148,11 @@ Car_Advisor/
 | 保养/维修 | "保养"、"维修"、"异响"、"故障灯" | `modules/Maintenance.md` |
 | 用车技巧/政策 | "怎么开省油"、"保险"、"年检"、"驾照" | `modules/CarKnowledge.md` |
 | 市场行情/趋势 | "保值率"、"降价"、"新车"、"行情" | `modules/MarketTrends.md` |
+| 查看收藏 | "我的收藏"、"收藏的车"、"感兴趣的车型" | `db.getFavorites()` |
+| 取消收藏 | "取消收藏"、"删收藏"、"移除XX车" | `db.removeFavorite()` |
+| 查询保养记录 | "我的保养记录"、"上次保养"、"保养历史" | `db.getMaintenanceRecords()` |
+| 查询对话历史 | "之前的对话"、"我们聊过什么" | `db.getRecentConversations()` |
+| 记录保养 | "记一笔保养"、"记下来"、"保养记录" | `db.addMaintenanceRecord()` |
 
 ### 第三步：执行模块逻辑
 
@@ -151,20 +165,41 @@ Car_Advisor/
 2. 如果用户收藏了车型，更新收藏记录（调用 `db.addFavorite()` / `db.removeFavorite()`）
 3. 如果用户记录了保养信息，更新保养记录（调用 `db.addMaintenanceRecord()`）
 
+**主动保养提醒**：当用户提及当前里程或查询保养时，调用 `db.getUpcomingMaintenance(currentMileage)` 主动提醒即将到期的保养项目。
+
 ## 数据库 API 参考
 
 所有数据库操作必须通过 `db.js` 提供的 API 进行，**禁止直接操作数据库文件**。
+
+### 健康检查
+
+```javascript
+db.healthCheck()
+// 返回: { ok: true, tables: [{ table, rows }, ...] } 或 { ok: false, error: '...' }
+```
+
+### 数据导出
+
+```javascript
+db.exportData()
+// 返回完整数据快照，可用于备份
+```
 
 ### 用户画像
 
 ```javascript
 db.getProfile()
 // 返回: { id, family_size, has_children, has_elderly, budget_min, budget_max,
-//         preferred_type, usage_scenarios, notes, created_at, updated_at }
+//         preferred_type, usage_scenarios, notes, current_mileage, city,
+//         charging_condition, created_at, updated_at }
 
 db.updateProfile(profile)
 // profile: { family_size, has_children, has_elderly, budget_min, budget_max,
-//            preferred_type, usage_scenarios, notes }
+//            preferred_type, usage_scenarios, notes,
+//            current_mileage, city, charging_condition }
+
+db.isProfileComplete(profile)
+// 返回: boolean — 核心字段是否均已填写
 ```
 
 ### 对话历史
